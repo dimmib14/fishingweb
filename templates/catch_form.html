@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Добавить данные об улове</h2>
+
+<form method="post" class="mt-3">
+  <div class="row g-3">
+    <div class="col-md-4">
+      <label class="form-label">Рейс *</label>
+      <select name="trip_id" class="form-select" required>
+        <option value="">Выберите рейс</option>
+        {% for trip in trips %}
+          <option value="{{ trip.id }}">
+            {{ trip.boat.name }} — {{ trip.departure_date.strftime('%d.%m.%Y') }}
+          </option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-md-4">
+      <label class="form-label">Банка *</label>
+      <select name="bank_id" class="form-select" required>
+        <option value="">Выберите банку</option>
+        {% for bank in banks %}
+          <option value="{{ bank.id }}">{{ bank.name }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-md-4">
+      <label class="form-label">Сорт рыбы *</label>
+      <select name="fish_type_id" class="form-select">
+        <option value="">Выберите из списка</option>
+        {% for fish in fish_types %}
+          <option value="{{ fish.id }}">{{ fish.name }}</option>
+        {% endfor %}
+      </select>
+      <small class="form-text text-muted">Или укажите новый сорт ниже.</small>
+    </div>
+    <div class="col-md-4">
+      <label class="form-label">Новый сорт рыбы</label>
+      <input type="text" name="new_fish_type" class="form-control">
+    </div>
+    <div class="col-md-4">
+      <label class="form-label">Количество улова (кг) *</label>
+      <input type="number" name="quantity" class="form-control" step="0.01" min="0" required>
+    </div>
+  </div>
+
+  <div class="mt-3">
+    <button type="submit" class="btn btn-primary">Сохранить</button>
+    <a href="{{ url_for('index') }}" class="btn btn-secondary">Отмена</a>
+  </div>
+</form>
+{% endblock %}
+

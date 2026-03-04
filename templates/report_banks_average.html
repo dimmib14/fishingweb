@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Средний улов по банкам за период</h2>
+
+<form method="post" class="row g-3 mb-3">
+  <div class="col-md-4">
+    <label class="form-label">Начальная дата *</label>
+    <input type="date" name="start_date" class="form-control"
+           value="{{ start_date.isoformat() if start_date else '' }}">
+  </div>
+  <div class="col-md-4">
+    <label class="form-label">Конечная дата *</label>
+    <input type="date" name="end_date" class="form-control"
+           value="{{ end_date.isoformat() if end_date else '' }}">
+  </div>
+  <div class="col-md-4 d-flex align-items-end">
+    <button type="submit" class="btn btn-primary w-100">Показать</button>
+  </div>
+</form>
+
+{% if results %}
+  <div class="table-responsive">
+    <table class="table table-striped align-middle">
+      <thead>
+      <tr>
+        <th>Банка</th>
+        <th>Средний улов (кг)</th>
+      </tr>
+      </thead>
+      <tbody>
+      {% for row in results %}
+        <tr>
+          <td>{{ row.bank_name }}</td>
+          <td>{{ '%.2f'|format(row.avg_catch) }}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% elif start_date and end_date %}
+  <p class="text-muted">За выбранный период данные не найдены.</p>
+{% endif %}
+{% endblock %}
+

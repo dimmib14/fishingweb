@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Новый рейс</h2>
+
+<form method="post" class="mt-3">
+  <div class="row g-3">
+    <div class="col-md-6">
+      <label class="form-label">Катер *</label>
+      <select name="boat_id" class="form-select" required>
+        <option value="">Выберите катер</option>
+        {% for boat in boats %}
+          <option value="{{ boat.id }}">{{ boat.name }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-md-6">
+      <label class="form-label">Команда</label>
+      <input type="text" name="crew" class="form-control">
+    </div>
+    <div class="col-md-4">
+      <label class="form-label">Дата выхода *</label>
+      <input type="date" name="departure_date" class="form-control" required>
+    </div>
+    <div class="col-md-4">
+      <label class="form-label">Дата возвращения</label>
+      <input type="date" name="return_date" class="form-control">
+    </div>
+    <div class="col-md-12">
+      <label class="form-label">Примечания</label>
+      <textarea name="notes" class="form-control" rows="3"></textarea>
+    </div>
+  </div>
+
+  <div class="mt-3">
+    <button type="submit" class="btn btn-primary">Сохранить</button>
+    <a href="{{ url_for('boats_list') }}" class="btn btn-secondary">Отмена</a>
+  </div>
+</form>
+{% endblock %}
+

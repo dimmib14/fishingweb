@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="text-center">
+  <h1 class="mb-3">Информационная система рыболовной компании</h1>
+  <p class="lead">Управление катерами, рейсами, банками и уловом.</p>
+
+  <div class="row mt-4 g-3">
+    <div class="col-md-4">
+      <div class="card h-100 shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title">Катера и рейсы</h5>
+          <p class="card-text">Просмотр характеристик катеров и дат выхода в море, добавление рейсов.</p>
+          <a href="{{ url_for('boats_list') }}" class="btn btn-primary">Перейти</a>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card h-100 shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title">Банки и улов</h5>
+          <p class="card-text">Добавление банков, учёт улова по банкам и сортам рыбы.</p>
+          <a href="{{ url_for('banks_list') }}" class="btn btn-primary">Перейти</a>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card h-100 shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title">Отчёты</h5>
+          <p class="card-text">Аналитика по сортам рыбы, банкам и катерам за выбранные периоды.</p>
+          <a href="{{ url_for('report_fish_by_boat') }}" class="btn btn-primary">Открыть отчёты</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+

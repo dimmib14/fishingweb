@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Рейсы по выбранному сорту рыбы и банке</h2>
+
+<form method="post" class="row g-3 mb-3">
+  <div class="col-md-4">
+    <label class="form-label">Сорт рыбы *</label>
+    <select name="fish_type_id" class="form-select">
+      <option value="">Выберите сорт</option>
+      {% for fish in fish_types %}
+        <option value="{{ fish.id }}" {% if selected_fish_id and selected_fish_id|int == fish.id %}selected{% endif %}>
+          {{ fish.name }}
+        </option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="col-md-4">
+    <label class="form-label">Банка *</label>
+    <select name="bank_id" class="form-select">
+      <option value="">Выберите банку</option>
+      {% for bank in banks %}
+        <option value="{{ bank.id }}" {% if selected_bank_id and selected_bank_id|int == bank.id %}selected{% endif %}>
+          {{ bank.name }}
+        </option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="col-md-4 d-flex align-items-end">
+    <button type="submit" class="btn btn-primary w-100">Показать</button>
+  </div>
+</form>
+
+{% if results %}
+  <div class="table-responsive">
+    <table class="table table-striped align-middle">
+      <thead>
+      <tr>
+        <th>Катер</th>
+        <th>Дата выхода</th>
+        <th>Дата возвращения</th>
+        <th>Количество улова (кг)</th>
+      </tr>
+      </thead>
+      <tbody>
+      {% for row in results %}
+        <tr>
+          <td>{{ row.trip.boat.name }}</td>
+          <td>{{ row.trip.departure_date.strftime('%d.%m.%Y') }}</td>
+          <td>{{ row.trip.return_date.strftime('%d.%m.%Y') if row.trip.return_date else "—" }}</td>
+          <td>{{ '%.2f'|format(row.total_quantity) }}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% elif selected_fish_id and selected_bank_id %}
+  <p class="text-muted">Для выбранных параметров данные не найдены.</p>
+{% endif %}
+{% endblock %}
+

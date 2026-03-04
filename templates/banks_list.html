@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2>Банки</h2>
+  <a href="{{ url_for('bank_create') }}" class="btn btn-success">Добавить банку</a>
+</div>
+
+{% if banks %}
+  <div class="row g-3">
+    {% for bank in banks %}
+      <div class="col-md-6">
+        <div class="card h-100 shadow-sm">
+          <div class="card-body">
+            <h5 class="card-title">{{ bank.name }}</h5>
+            <p class="card-text small text-muted mb-1">
+              Местоположение: {{ bank.location or "—" }} |
+              Глубина: {{ bank.depth or "—" }}
+            </p>
+            {% if bank.description %}
+              <p class="card-text">{{ bank.description }}</p>
+            {% endif %}
+            <a href="{{ url_for('bank_above_average_boats', bank_id=bank.id) }}" class="btn btn-outline-primary btn-sm">
+              Катера выше среднего улова
+            </a>
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+{% else %}
+  <p class="text-muted">Банки ещё не добавлены.</p>
+{% endif %}
+{% endblock %}
+

@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Рейсы по сортам рыбы</h2>
+
+{% if by_fish %}
+  {% for fish_name, rows in by_fish.items() %}
+    <div class="card mb-3 shadow-sm">
+      <div class="card-body">
+        <h5 class="card-title">{{ fish_name }}</h5>
+        <div class="table-responsive">
+          <table class="table table-sm align-middle mb-0">
+            <thead>
+            <tr>
+              <th>Катер</th>
+              <th>Дата выхода</th>
+              <th>Дата возвращения</th>
+              <th>Количество улова (кг)</th>
+            </tr>
+            </thead>
+            <tbody>
+            {% for row in rows %}
+              <tr>
+                <td>{{ row.trip.boat.name }}</td>
+                <td>{{ row.departure_date.strftime('%d.%m.%Y') }}</td>
+                <td>{{ row.return_date.strftime('%d.%m.%Y') if row.return_date else "—" }}</td>
+                <td>{{ '%.2f'|format(row.total_quantity) }}</td>
+              </tr>
+            {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  {% endfor %}
+{% else %}
+  <p class="text-muted">Пока нет данных об улове.</p>
+{% endif %}
+{% endblock %}
+

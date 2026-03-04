@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Катера с наибольшим уловом по сортам рыбы</h2>
+
+<form method="post" class="row g-3 mb-3">
+  <div class="col-md-4">
+    <label class="form-label">Начальная дата *</label>
+    <input type="date" name="start_date" class="form-control"
+           value="{{ start_date.isoformat() if start_date else '' }}">
+  </div>
+  <div class="col-md-4">
+    <label class="form-label">Конечная дата *</label>
+    <input type="date" name="end_date" class="form-control"
+           value="{{ end_date.isoformat() if end_date else '' }}">
+  </div>
+  <div class="col-md-4 d-flex align-items-end">
+    <button type="submit" class="btn btn-primary w-100">Показать</button>
+  </div>
+</form>
+
+{% if results %}
+  {% for item in results %}
+    <div class="card mb-3 shadow-sm">
+      <div class="card-body">
+        <h5 class="card-title">{{ item.fish_name }}</h5>
+        <p class="card-text">Максимальный улов: {{ '%.2f'|format(item.max_quantity) }} кг</p>
+        <ul class="mb-0">
+          {% for boat in item.boats %}
+            <li>{{ boat.boat_name }} — {{ '%.2f'|format(boat.total_quantity) }} кг</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  {% endfor %}
+{% elif start_date and end_date %}
+  <p class="text-muted">За выбранный период данные не найдены.</p>
+{% endif %}
+{% endblock %}
+

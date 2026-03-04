@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2>Катера и рейсы</h2>
+  <a href="{{ url_for('boat_create') }}" class="btn btn-success">Добавить катер</a>
+</div>
+
+{% if boats %}
+  {% for boat in boats %}
+    <div class="card mb-3 shadow-sm">
+      <div class="card-body">
+        <div class="d-flex justify-content-between">
+          <div>
+            <h5 class="card-title">{{ boat.name }}</h5>
+            <p class="card-text small text-muted mb-1">
+              № регистрации: {{ boat.registration_number or "—" }} |
+              Вместимость: {{ boat.capacity or "—" }}
+            </p>
+            {% if boat.description %}
+              <p class="card-text">{{ boat.description }}</p>
+            {% endif %}
+          </div>
+          <div class="text-end">
+            <a href="{{ url_for('boat_edit', boat_id=boat.id) }}" class="btn btn-outline-primary btn-sm">Изменить</a>
+          </div>
+        </div>
+
+        <h6 class="mt-3">Рейсы и улов</h6>
+        {% if boat.trips %}
+          <div class="table-responsive">
+            <table class="table table-sm align-middle mb-0">
+              <thead>
+              <tr>
+                <th>Дата выхода</th>
+                <th>Дата возвращения</th>
+                <th>Команда</th>
+                <th>Улов (итого)</th>
+              </tr>
+              </thead>
+              <tbody>
+              {% for trip in boat.trips %}
+                <tr>
+                  <td>{{ trip.departure_date.strftime('%d.%m.%Y') }}</td>
+                  <td>{{ trip.return_date.strftime('%d.%m.%Y') if trip.return_date else "—" }}</td>
+                  <td>{{ trip.crew or "—" }}</td>
+                  <td>{{ '%.2f'|format(totals_map.get(trip.id, 0) or 0) }}</td>
+                </tr>
+              {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        {% else %}
+          <p class="text-muted">Для этого катера ещё нет рейсов.</p>
+        {% endif %}
+      </div>
+    </div>
+  {% endfor %}
+{% else %}
+  <p class="text-muted">Катера ещё не добавлены.</p>
+{% endif %}
+
+<div class="mt-3">
+  <a href="{{ url_for('trip_create') }}" class="btn btn-primary">Добавить рейс</a>
+</div>
+{% endblock %}
+

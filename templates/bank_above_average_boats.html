@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Катера с уловом выше среднего для банки «{{ bank.name }}»</h2>
+
+{% if overall_avg %}
+  <p>Средний улов по всем рейсам на этой банке: <strong>{{ '%.2f'|format(overall_avg) }} кг</strong></p>
+{% else %}
+  <p class="text-muted">Для этой банки ещё нет данных об улове.</p>
+{% endif %}
+
+{% if boats %}
+  <div class="table-responsive">
+    <table class="table table-striped align-middle">
+      <thead>
+      <tr>
+        <th>Катер</th>
+        <th>Средний улов (кг)</th>
+      </tr>
+      </thead>
+      <tbody>
+      {% for boat in boats %}
+        <tr>
+          <td>{{ boat.name }}</td>
+          <td>{{ '%.2f'|format(boat.avg_catch) }}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% elif overall_avg %}
+  <p class="text-muted">Катеров с уловом выше среднего не найдено.</p>
+{% endif %}
+
+<a href="{{ url_for('banks_list') }}" class="btn btn-secondary mt-3">Назад к списку банок</a>
+{% endblock %}
+
